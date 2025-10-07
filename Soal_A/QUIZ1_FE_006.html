@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>QUIZ1_FE_006</title>
+
+      <style>
+         * {
+            font-family: system-ui;
+            padding: 5px;
+         }
+
+         input {
+            border-radius: 4px;
+            border-width: 1px;
+            padding: 5px;
+            border-color: gray;
+         }
+
+         select {
+            border-radius: 4px;
+            border-width: 1px;
+            padding: 5px;
+            border-color: gray;
+         }
+
+         .transact-button {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+         }
+
+         .transact-button:hover {
+            background-color: #74b9ff;
+            transform: scale(1.05);
+         }
+      </style>
+   </head>
+
+   <body>
+      <h2>Form Kasir</h2>
+
+      <form>
+         <!-- Nama Customer -->
+         <label>Nama Customer</label>
+         <br />
+         <input type="text" id="nama" placeholder="Masukkan nama" />
+         <br /><br />
+
+         <!-- Status Customer -->
+         <label>Status Customer</label>
+         <br />
+         <input type="radio" id="gender1" value="Non-Member" /> Non-Member
+         <input type="radio" id="gender2" value="Member" /> Member (Diskon 5%)
+         <br /><br />
+
+         <!-- Pilih  Barang -->
+         <label>Pilih Barang</label>
+         <br />
+         <select id="barang">
+            <option value="">Pilih...</option>
+            <option value="Pensil">Pensil</option>
+            <option value="Buku">Buku</option>
+            <option value="Ball Point">Ball Point</option>
+         </select>
+         <br /><br />
+
+         <!-- Harga Satuan -->
+         <label>Harga Satuan</label>
+         <br />
+         <input type="text" id="hargaSatuan" />
+         <br /><br />
+
+         <!-- Jumlah -->
+         <label>Jumlah</label>
+         <br />
+         <input type="text" id="jumlah" value="1" />
+         <br /><br />
+
+         <!-- Sub Total -->
+         <label>Sub Total</label>
+         <br />
+         <input
+            style="
+               background-color: rgb(146, 255, 255);
+               border-color: transparent;
+            "
+            type="text"
+            id="subTotal"
+            disabled
+         />
+         <br /><br />
+
+         <!-- Diskon -->
+         <label>Diskon</label>
+         <br />
+         <input
+            style="
+               background-color: rgb(146, 255, 255);
+               border-color: transparent;
+            "
+            type="text"
+            id="diskon"
+            disabled
+         />
+         <br /><br />
+
+         <!-- Total -->
+         <label>Total</label>
+         <br />
+         <input
+            style="
+               background-color: rgb(146, 255, 255);
+               border-color: transparent;
+            "
+            type="text"
+            id="total"
+            disabled
+         />
+         <br /><br />
+
+         <!-- Button -->
+         <button class="transact-button" onclick="hitungHasil()">
+            Simpan Transaksi
+         </button>
+      </form>
+
+      <script>
+         // Fungsi untuk menghitung sub total, diskon, total
+         function hitungHasil() {
+            // Hitung sub total
+            let subtotal = parseFloat(
+               document.getElementById("subTotal").value
+            );
+            let jumlah = parseFloat(document.getElementById("jumlah").value);
+            let hasil = subtotal * jumlah;
+            document.getElementById("subTotal").innerText = hasil;
+
+            // // Hitung diskon
+            // subtotal / 0.05
+
+            // //Hitung total
+            // subtotal - diskon
+
+            // Validasi jika inputan sama
+            if (InputEvent === null) {
+               alert("Pilih satuan yang berbeda untuk konversi!");
+               return;
+            }
+         }
+      </script>
+   </body>
+</html>
