@@ -32,8 +32,6 @@
             padding: 10px 10px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 16px;
-            transition: 0.3s;
          }
 
          .transact-button:hover {
@@ -149,19 +147,19 @@
          // Fungsi untuk menghitung sub total, diskon, total
          function hitungHasil() {
             // Deklarasi
-            var hargaSatuan = parseFloat(
+            const hargaSatuan = parseFloat(
                document.getElementById("hargaSatuan").value
             );
-            var jumlah = parseInt(document.getElementById("jumlah").value);
+            const jumlah = parseInt(document.getElementById("jumlah").value);
 
             // Hitung sub total
-            var subTotal = hargaSatuan * jumlah;
+            const subTotal = hargaSatuan * jumlah;
 
             // Hitung diskon
             diskon = subTotal * 0.05;
 
             // Hitung total
-            var total = subTotal - diskon;
+            const total = subTotal - diskon;
 
             // Tampilkan Hasil
             document.getElementById("subTotal").value = subTotal;
