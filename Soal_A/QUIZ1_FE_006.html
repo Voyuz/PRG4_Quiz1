@@ -50,20 +50,25 @@
          <!-- Nama Customer -->
          <label>Nama Customer</label>
          <br />
-         <input type="text" id="nama" placeholder="Masukkan nama" />
+         <input
+            style="width: 100%"
+            type="text"
+            id="nama"
+            placeholder="Masukkan nama"
+         />
          <br /><br />
 
          <!-- Status Customer -->
          <label>Status Customer</label>
          <br />
-         <input type="radio" id="gender1" value="Non-Member" /> Non-Member
-         <input type="radio" id="gender2" value="Member" /> Member (Diskon 5%)
+         <input type="radio" name="status" value="Non-Member" /> Non-Member
+         <input type="radio" name="status" value="Member" /> Member (Diskon 5%)
          <br /><br />
 
          <!-- Pilih  Barang -->
          <label>Pilih Barang</label>
          <br />
-         <select id="barang">
+         <select style="width: 100%" id="barang">
             <option value="">Pilih...</option>
             <option value="Pensil">Pensil</option>
             <option value="Buku">Buku</option>
@@ -74,13 +79,18 @@
          <!-- Harga Satuan -->
          <label>Harga Satuan</label>
          <br />
-         <input type="text" id="hargaSatuan" />
+         <input style="width: 100%; width: 100%" type="text" id="hargaSatuan" />
          <br /><br />
 
          <!-- Jumlah -->
          <label>Jumlah</label>
          <br />
-         <input type="text" id="jumlah" value="1" />
+         <input
+            style="width: 100%; width: 100%"
+            type="text"
+            id="jumlah"
+            value="1"
+         />
          <br /><br />
 
          <!-- Sub Total -->
@@ -90,9 +100,11 @@
             style="
                background-color: rgb(146, 255, 255);
                border-color: transparent;
+               width: 100%;
             "
             type="text"
             id="subTotal"
+            oninput="hitungHasil()"
             disabled
          />
          <br /><br />
@@ -104,6 +116,7 @@
             style="
                background-color: rgb(146, 255, 255);
                border-color: transparent;
+               width: 100%;
             "
             type="text"
             id="diskon"
@@ -118,6 +131,7 @@
             style="
                background-color: rgb(146, 255, 255);
                border-color: transparent;
+               width: 100%;
             "
             type="text"
             id="total"
@@ -126,7 +140,7 @@
          <br /><br />
 
          <!-- Button -->
-         <button class="transact-button" onclick="hitungHasil()">
+         <button type="button" class="transact-button" onclick="hitungHasil()">
             Simpan Transaksi
          </button>
       </form>
@@ -134,25 +148,24 @@
       <script>
          // Fungsi untuk menghitung sub total, diskon, total
          function hitungHasil() {
-            // Hitung sub total
-            let subtotal = parseFloat(
-               document.getElementById("subTotal").value
+            // Deklarasi
+            var hargaSatuan = parseFloat(
+               document.getElementById("hargaSatuan").value
             );
-            let jumlah = parseFloat(document.getElementById("jumlah").value);
-            let hasil = subtotal * jumlah;
-            document.getElementById("subTotal").innerText = hasil;
+            var jumlah = parseInt(document.getElementById("jumlah").value);
 
-            // // Hitung diskon
-            // subtotal / 0.05
+            // Hitung sub total
+            var subTotal = hargaSatuan * jumlah;
 
-            // //Hitung total
-            // subtotal - diskon
+            // Hitung diskon
+            diskon = subTotal * 0.05;
 
-            // Validasi jika inputan sama
-            if (InputEvent === null) {
-               alert("Pilih satuan yang berbeda untuk konversi!");
-               return;
-            }
+            // Hitung total
+            var total = subTotal - diskon;
+
+            document.getElementById("subTotal").value = subTotal;
+            document.getElementById("diskon").value = diskon;
+            document.getElementById("total").value = total;
          }
       </script>
    </body>
