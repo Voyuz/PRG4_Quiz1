@@ -25,7 +25,7 @@
             border-color: gray;
          }
 
-         .transact-button {
+         .save-button {
             background-color: blue;
             color: white;
             border: none;
@@ -34,7 +34,7 @@
             cursor: pointer;
          }
 
-         .transact-button:hover {
+         .save-button:hover {
             background-color: #74b9ff;
             transform: scale(1.05);
          }
@@ -159,7 +159,7 @@
             diskon = subTotal * 0.05;
 
             // Hitung total
-            const total = subTotal - diskon;
+            var total = subTotal - diskon;
 
             // Tampilkan Hasil
             document.getElementById("subTotal").value = subTotal;
